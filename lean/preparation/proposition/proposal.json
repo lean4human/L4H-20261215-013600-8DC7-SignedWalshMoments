@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$0=2^{n}\\langle\\widehat{f}^{\\,k},\\chi_{[n]}\\rangle=\\sum_{|S|\\text{ even}}\\widehat{f}(S)^{k}-\\sum_{|S|\\text{ odd}}\\widehat{f}(S)^{k},\\qquad k=2,3,4.$ (3.2)",
+      "id": "source-result",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k → k ≤ 4 → ∀ F : Family n, unionDeficitAtLeast F k 1 →\n    ∑ S : Finset (Fin n), (-1 : ℤ) ^ S.card * unnormalizedWalsh F S ^ k = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-59b2aedc1dae1b2d64364f03264b5d59c29ea5c9",
+  "reading": {
+    "en": {
+      "contribution": "Integer Walsh coefficients remove the common positive denominator. The signed sum expresses the equality of the even and odd contributions for the three orders in the display.",
+      "credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+      "motivation": "This result isolates a step in the finite union family argument so its hypotheses and conclusion can be checked independently.",
+      "statement": "For each moment order two, three, and four, the sums of the corresponding powers of the family indicator’s Walsh coefficients on even and odd supports agree if every union of that many members misses a ground point.",
+      "title": "Even and odd Walsh power sums under a union deficit"
+    },
+    "zh": {
+      "contribution": "使用未归一化的整数 Walsh 系数消去两边共同的正分母。带符号的和等于零正是原文三个阶数的奇偶矩相等。",
+      "credit": "Peter Frankl 与 Jian Wang 在所引固定版本给出此结果或其应用。",
+      "motivation": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。",
+      "statement": "对二阶、三阶或四阶矩，若任取该阶数个成员的并集均遗漏全集中至少一点，则族指示函数的 Walsh 系数相应次幂在偶数大小与奇数大小的支撑上的和相等。",
+      "title": "并集有缺口时 Walsh 系数的奇偶次幂和"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-013600-8DC7-SignedWalshMoments",
+  "review_scope": {
+    "boundary_cases": "Multiplying each term by the parity sign converts even–odd equality to a zero sum. The common positive Walsh normalization cancels. The cited proof works for any arity satisfying the union deficit.",
+    "correspondence": {
+      "conclusion": "For each moment order two, three, and four, the sums of the corresponding powers of the family indicator’s Walsh coefficients on even and odd supports agree if every union of that many members misses a ground point.",
+      "correspondence": "The sign of a support is positive for even size and negative for odd size. The target asserts that the signed sum of the specified powers is zero.",
+      "definitions": "The ground set is the labeled finite set of the indicated size. A family consists of distinct subsets. Degrees count family members containing the point. Choices of members allow repetition.",
+      "hypotheses": "The ground set is finite. The moment order is two, three, or four. A tuple of that many members can repeat members and its union must miss a ground point.",
+      "reviewer": "site-review-XrUP97pKCNzll_fSO5Zv6oGIcQBV9nQXHsW4cThDXyQ",
+      "scope": "Section 3, equation (3.2), page 5",
+      "source_statement": "Multiplying each term by the parity sign converts even–odd equality to a zero sum. The common positive Walsh normalization cancels. The cited proof works for any arity satisfying the union deficit."
+    },
+    "dependencies": "Mathlib finite sets, products and sums, and real square roots and powers for the Fourier bound.",
+    "domains": "Finite subsets, finite families, natural cardinalities and real scalars where indicated.",
+    "nonvacuity": "The finite domain includes empty families when coverage or nonemptiness is not required. A singleton family or a family of all singletons supplies a finite test in the relevant positive ground-set cases.",
+    "preparer": "site-publication-59b2aedc1dae1b2d64364f03264b5d59c29ea5c9",
+    "reviewer": "site-review-XrUP97pKCNzll_fSO5Zv6oGIcQBV9nQXHsW4cThDXyQ",
+    "source_sha256": "b8bc1d11620f89b767b18f10056c37e84abe885ff9cbf6c76cebdd27ad443b74",
+    "target_digest": "4e95fb4544e18922f9295f61b8291cd7d6968274e0fe02212bc33cccb94fe8d2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Frankl",
+      "Jian Wang"
+    ],
+    "locator": "Section 3, equation (3.2), page 5",
+    "path": "README.md",
+    "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+    "revision": "59b2aedc1dae1b2d64364f03264b5d59c29ea5c9",
+    "sha256": "b8bc1d11620f89b767b18f10056c37e84abe885ff9cbf6c76cebdd27ad443b74"
+  },
+  "source_digest": "b8bc1d11620f89b767b18f10056c37e84abe885ff9cbf6c76cebdd27ad443b74",
+  "sources": {
+    "README.md": {
+      "sha256": "b8bc1d11620f89b767b18f10056c37e84abe885ff9cbf6c76cebdd27ad443b74"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators\n\nabbrev Family (n : ℕ) := Finset (Finset (Fin n))\n\ndef unionDeficitAtLeast {n : ℕ} (F : Family n) (r d : ℕ) : Prop :=\n  ∀ A : Fin r → Finset (Fin n), (∀ i, A i ∈ F) →\n    ((Finset.univ.biUnion A).card : ℕ) + d ≤ n\n\ndef unnormalizedWalsh {n : ℕ} (F : Family n) (S : Finset (Fin n)) : ℤ :=\n  ∑ A ∈ F, (-1 : ℤ) ^ (S ∩ A).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k → k ≤ 4 → ∀ F : Family n, unionDeficitAtLeast F k 1 →\n    ∑ S : Finset (Fin n), (-1 : ℤ) ^ S.card * unnormalizedWalsh F S ^ k = 0\n",
+    "state": "preparing",
+    "target_digest": "4e95fb4544e18922f9295f61b8291cd7d6968274e0fe02212bc33cccb94fe8d2"
+  },
+  "target_id": "proposition"
+}
