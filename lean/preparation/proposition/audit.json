@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For the empty family every positive power vanishes. In dimension zero the union premise forces the family to be empty.",
+      "clause": "source-result",
+      "conclusion": "The sign is positive on even supports and negative on odd supports, so the signed sum being zero asserts the displayed equality.",
+      "definitions": "Each integer coefficient is the sum of Walsh signs at family members. It is the normalized coefficient times the cube size.",
+      "dependencies": "The character product corresponds to symmetric difference, which is contained in the union. A proper support is orthogonal to the full-support character.",
+      "hypotheses": "Every tuple at the chosen arity has a union missing a point. The tuple indexing permits repeated members.",
+      "nonvacuity": "For a family consisting only of the empty set on a positive ground set the even and odd support classes have equal size.",
+      "quantifiers": "The indexed moment order ranges over two, three and four, with every family included on each finite ground set.",
+      "scope_and_credit": "Equation three dot two and its proof on pages four and five establish the exact moment identity used here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6ff4a499dbd317b9ba86b6a378118572431c3b5c469b48c80d224b466ea610b",
+  "repository": "lean4human/L4H-20261215-013600-8DC7-SignedWalshMoments",
+  "reviewer_operation": "site-review-XrUP97pKCNzll_fSO5Zv6oGIcQBV9nQXHsW4cThDXyQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete claim at Section 3, equation (3.2), page 5 against the frozen source and its definitions. The signed integer sum is precisely the difference between even and odd powers after multiplication by the same positive denominator power.",
+  "source_digest": "b8bc1d11620f89b767b18f10056c37e84abe885ff9cbf6c76cebdd27ad443b74",
+  "target_id": "proposition"
+}
