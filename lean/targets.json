@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-013600-8DC7-SignedWalshMoments",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "4e95fb4544e18922f9295f61b8291cd7d6968274e0fe02212bc33cccb94fe8d2",
+      "source": {
+        "revision": "59b2aedc1dae1b2d64364f03264b5d59c29ea5c9",
+        "path": "README.md",
+        "sha256": "b8bc1d11620f89b767b18f10056c37e84abe885ff9cbf6c76cebdd27ad443b74",
+        "authors": [
+          "Peter Frankl",
+          "Jian Wang"
+        ],
+        "locator": "Section 3, equation (3.2), page 5",
+        "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each moment order two, three, and four, the sums of the corresponding powers of the family indicator’s Walsh coefficients on even and odd supports agree if every union of that many members misses a ground point.",
+          "title": "Even and odd Walsh power sums under a union deficit",
+          "value": "This result isolates a step in the finite union family argument so its hypotheses and conclusion can be checked independently."
+        },
+        "zh": {
+          "statement": "对二阶、三阶或四阶矩，若任取该阶数个成员的并集均遗漏全集中至少一点，则族指示函数的 Walsh 系数相应次幂在偶数大小与奇数大小的支撑上的和相等。",
+          "title": "并集有缺口时 Walsh 系数的奇偶次幂和",
+          "value": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。"
+        }
+      }
+    }
+  }
 }
