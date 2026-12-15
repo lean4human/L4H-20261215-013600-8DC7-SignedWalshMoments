@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "4e95fb4544e18922f9295f61b8291cd7d6968274e0fe02212bc33cccb94fe8d2",
-      "source": {
-        "revision": "59b2aedc1dae1b2d64364f03264b5d59c29ea5c9",
-        "path": "README.md",
-        "sha256": "b8bc1d11620f89b767b18f10056c37e84abe885ff9cbf6c76cebdd27ad443b74",
-        "authors": [
-          "Peter Frankl",
-          "Jian Wang"
-        ],
-        "locator": "Section 3, equation (3.2), page 5",
-        "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition."
-      },
       "reading": {
         "en": {
           "statement": "For each moment order two, three, and four, the sums of the corresponding powers of the family indicator’s Walsh coefficients on even and odd supports agree if every union of that many members misses a ground point.",
@@ -36,7 +23,44 @@
           "title": "并集有缺口时 Walsh 系数的奇偶次幂和",
           "value": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Multiplying each term by the parity sign converts even–odd equality to a zero sum. The common positive Walsh normalization cancels. The cited proof works for any arity satisfying the union deficit.",
+        "correspondence": {
+          "conclusion": "For each moment order two, three, and four, the sums of the corresponding powers of the family indicator’s Walsh coefficients on even and odd supports agree if every union of that many members misses a ground point.",
+          "correspondence": "The sign of a support is positive for even size and negative for odd size. The target asserts that the signed sum of the specified powers is zero.",
+          "definitions": "The ground set is the labeled finite set of the indicated size. A family consists of distinct subsets. Degrees count family members containing the point. Choices of members allow repetition.",
+          "hypotheses": "The ground set is finite. The moment order is two, three, or four. A tuple of that many members can repeat members and its union must miss a ground point.",
+          "reviewer": "site-review-XrUP97pKCNzll_fSO5Zv6oGIcQBV9nQXHsW4cThDXyQ",
+          "scope": "Section 3, equation (3.2), page 5",
+          "source_statement": "Multiplying each term by the parity sign converts even–odd equality to a zero sum. The common positive Walsh normalization cancels. The cited proof works for any arity satisfying the union deficit."
+        },
+        "dependencies": "Mathlib finite sets, products and sums, and real square roots and powers for the Fourier bound.",
+        "domains": "Finite subsets, finite families, natural cardinalities and real scalars where indicated.",
+        "evidence": {
+          "audit_sha256": "2a6649acb9e116fd318fca12141f8d112acd0f3e871039c5389a4b5671deb24e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6ff4a499dbd317b9ba86b6a378118572431c3b5c469b48c80d224b466ea610b"
+        },
+        "nonvacuity": "The finite domain includes empty families when coverage or nonemptiness is not required. A singleton family or a family of all singletons supplies a finite test in the relevant positive ground-set cases.",
+        "preparer": "site-publication-59b2aedc1dae1b2d64364f03264b5d59c29ea5c9",
+        "reviewer": "site-review-XrUP97pKCNzll_fSO5Zv6oGIcQBV9nQXHsW4cThDXyQ",
+        "source_sha256": "b8bc1d11620f89b767b18f10056c37e84abe885ff9cbf6c76cebdd27ad443b74",
+        "target_digest": "4e95fb4544e18922f9295f61b8291cd7d6968274e0fe02212bc33cccb94fe8d2"
+      },
+      "source": {
+        "authors": [
+          "Peter Frankl",
+          "Jian Wang"
+        ],
+        "locator": "Section 3, equation (3.2), page 5",
+        "path": "README.md",
+        "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+        "revision": "59b2aedc1dae1b2d64364f03264b5d59c29ea5c9",
+        "sha256": "b8bc1d11620f89b767b18f10056c37e84abe885ff9cbf6c76cebdd27ad443b74"
+      },
+      "state": "ready",
+      "target_digest": "4e95fb4544e18922f9295f61b8291cd7d6968274e0fe02212bc33cccb94fe8d2"
     }
   }
 }
